@@ -1,47 +1,29 @@
-# Ex.No:1(B) CONDITIONAL STATEMENT
+# Ex.No:1(C) LOOPING STATEMENT
 
 ## QUESTION:
-A pirate ship has a code lock that only opens if:
+Display Factors of a Number
 
-1)The input code is even, and
-
-2)If it is less than 100, say "Weak Code".
-
-3)If it is between 100 and 999, say "Strong Code".
-
-4)If the code is odd, deny access.
 
 ## AIM:
-Aim:
-To write a Java program that accepts a code number and determines the security level based on the given conditions:
-- If the code is even and less than 100 → Display "Weak Code"
-- If the code is even and between 100 and 999 → Display "Strong Code"
-- Otherwise → Display "Access Denied"
+To write a Java program that reads an integer from the user and displays all the factors of the given number.
 
 ## ALGORITHM :
-1. Start the program.
-2. Create a Scanner object to read input from the user.
-3. Read an integer value from the user and store it in variable 'code'.
-4. Check if 'code' is even (code % 2 == 0):
-     a. If 'code' is less than 100:
-          - Print "Weak Code".
-     b. Else if 'code' is between 100 and 999 (inclusive):
-          - Print "Strong Code".
-     c. Else:
-          - Print "Access Denied".
-5. If 'code' is odd:
-     - Print "Access Denied".
-6. End the program.
+1.Start the program and read an integer n from the user.
 
+2.Loop from 1 to n and check if each number i divides n exactly (i.e., n % i == 0).
 
+3.If yes, print i as a factor.
 
+4.Continue the loop until all factors are printed.
+
+5.End the program.
 
 
 
 ## PROGRAM:
  ```
 /*
-Program to implement a conditional statement using Java
+Program to implement a Looping Statement using Java
 Developed by: MUKESH R
 RegisterNumber: 212223240100
 */
@@ -51,37 +33,29 @@ RegisterNumber: 212223240100
 ```
 import java.util.Scanner;
 
-public class PirateCodeLock {
+public class Factors {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int code = sc.nextInt();
+        int n = sc.nextInt();
 
-        if (code % 2 == 0) {
-            if (code < 100) {
-                System.out.println("Weak Code");
-            } else if (code >= 100 && code <= 999) {
-                System.out.println("Strong Code");
+        System.out.print("Factors: ");
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) { 
+                System.out.print(i + " ");
             }
-            else
-            {
-                System.out.println("Access Denied");
-            }
-        } else {
-            System.out.println("Access Denied");
         }
     }
 }
-
 ```
 
 
+
 ## OUTPUT:
-<img width="1253" height="395" alt="image" src="https://github.com/user-attachments/assets/4a2d9365-69a5-452d-bc72-f619377d3b5a" />
+<img width="783" height="324" alt="image" src="https://github.com/user-attachments/assets/aec35b44-acab-4431-893b-df99fc8c8cd4" />
 
 
 ## RESULT:
-Therefore,the program has been executed successfully.
-
+Therefore, the program successfully reads a number from the user and computes its factors.
 
 
 
