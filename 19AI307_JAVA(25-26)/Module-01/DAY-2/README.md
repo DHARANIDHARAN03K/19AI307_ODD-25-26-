@@ -42,8 +42,7 @@ To write a Java program that accepts a code number and determines the security l
  ```
 /*
 Program to implement a conditional statement using Java
-Developed by: MUKESH R
-RegisterNumber: 212223240100
+
 */
 ```
 
