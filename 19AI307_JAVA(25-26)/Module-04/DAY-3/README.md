@@ -1,30 +1,35 @@
-# Ex.No:4(C)  COMPOSITION IN JAVA
+# Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
 
 ## QUESTION:
-A Department contains Professor objects, but professors can exist independently.
-If no inputs gets passed, print "No professors assigned."
+Create a program that sends different types of notifications: "email", "sms", and "push". Use the Factory Pattern to generate the appropriate notification sender and call its notifyUser() method.
 
 ## AIM:
-To write a Java program demonstrating aggregation, where a Department contains multiple Professor objects, but professors can exist independently. If no professors are assigned, the program should display "No professors assigned.".
+To develop a Java program that uses the Factory Pattern to generate different types of notifications—Email, SMS, and Push—and call the appropriate notifyUser() method based on user input.
 
 ## ALGORITHM :
-1. Create a Professor class with a name attribute and a constructor to initialize it.
+1. Define a Notification interface with a method notifyUser().
 
-2. Create a Department class with a department name,an array of Professor objects,a counter to track assigned professors.
+2. Implement three classes EmailNotification, SMSNotification, and PushNotification, each overriding notifyUser() with specific behavior.
 
-3. Implement addProfessor() to store a professor in the array.
+3. Create a NotificationFactory class containing a method createNotification(String type) that:
 
-4. Implement showProfessors() which prints the department name,checks whether any professors are assigned, prints "No professors assigned." if the count is zero,  otherwise prints the list of professors.
+4. Returns an EmailNotification object when type is "email".
 
-5. Read the number of professors.
+5. Returns an SMSNotification object when type is "sms".
 
-6. Create professor objects only if input is provided.
+6. Returns a PushNotification object when type is "push".
 
-7. Read department name (with fallback default).
+7. Returns null for invalid types.
 
-8. Create a Department object and add professor objects into it.
+8. Create a NotificationFactory object.
 
-9. Call showProfessors() to display the results.
+9. Read user input in a loop until "exit" is entered.
+
+10. Use the factory to create the correct notification object.
+
+11. If the object is valid, call notifyUser(); otherwise print an error message.
+
+12. Close the scanner after exiting the loop.
 
 
 
@@ -33,85 +38,73 @@ To write a Java program demonstrating aggregation, where a Department contains m
 ## PROGRAM:
  ```
 /*
-Program to implement a Composition Concepts in Java
+Program to implement a Abstract Factory Pattern using Java
 
 */
 ```
 
 ## SOURCE CODE:
 ```
-import java.util.*;
+import java.util.Scanner;
 
-class Professor {
-    String name;
-    Professor(String name) {
-        this.name = name;
+interface Notification {
+    void notifyUser();
+}
+
+class EmailNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Email Notification");
     }
 }
 
-class Department {
-    String name;
-    Professor[] professors;
-    int count = 0;
-
-    Department(String name, int n) {
-        this.name = name;
-        professors = new Professor[n];
+class SMSNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending SMS Notification");
     }
+}
 
-    void addProfessor(Professor p) {
-        professors[count++] = p;
+class PushNotification implements Notification {
+    public void notifyUser() {
+        System.out.println("Sending Push Notification");
     }
+}
 
-    void showProfessors() {
-        System.out.println("Department: " + name);
-        if (count == 0) {
-            System.out.println("No professors assigned.");
-        } else {
-            for (int i = 0; i < count; i++) {
-                System.out.println("- " + professors[i].name);
-            }
-        }
+class NotificationFactory {
+    public Notification createNotification(String type) {
+        if (type == null) return null;
+        if (type.equalsIgnoreCase("email")) return new EmailNotification();
+        else if (type.equalsIgnoreCase("sms")) return new SMSNotification();
+        else if (type.equalsIgnoreCase("push")) return new PushNotification();
+        return null;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        sc.nextLine(); // consume newline
-
-        Professor[] profs = new Professor[n];
-        for (int i = 0; i < n; i++) {
-            if (sc.hasNextLine()) {
-                profs[i] = new Professor(sc.nextLine());
-            }
+        NotificationFactory factory = new NotificationFactory();
+        while (true) {
+            String input = sc.nextLine();
+            if (input.equalsIgnoreCase("exit")) break;
+            Notification n = factory.createNotification(input);
+            if (n != null) n.notifyUser();
+            else System.out.println("Invalid notification type: " + input);
         }
-
-        String deptName = "Computer Science";
-        if (sc.hasNextLine()) {
-            deptName = sc.nextLine().replace("Department: ", "");
-        }
-
-        Department dept = new Department(deptName, n);
-        for (Professor p : profs) {
-            dept.addProfessor(p);
-        }
-
-        dept.showProfessors();
         sc.close();
     }
 }
 ```
 
 
-## OUTPUT:
-<img width="828" height="292" alt="image" src="https://github.com/user-attachments/assets/4e69935f-7724-441c-b2cb-952384232733" />
 
+
+
+## OUTPUT:
+<img width="943" height="423" alt="image" src="https://github.com/user-attachments/assets/4bf885fa-c016-47dd-bfe0-edf37e8a39e5" />
 
 
 ## RESULT:
-Therefore the program successfully demonstrates aggregation by associating independent Professor objects with a Department.
+Therefore the program successfully creates and sends the appropriate notification type using the Factory Pattern.
 
 
 
