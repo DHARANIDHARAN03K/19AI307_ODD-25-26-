@@ -1,117 +1,148 @@
-# Ex.No:4(C)  COMPOSITION IN JAVA
+# Ex.No:4(D) DESIGN PATTERN -- ABSTRACT FACTORY
 
 ## QUESTION:
-A Department contains Professor objects, but professors can exist independently.
-If no inputs gets passed, print "No professors assigned."
+Write a Java program to implement the **Abstract Factory Design Pattern** to create UI components (Button and Checkbox) for different themes.
+
+---
 
 ## AIM:
-To write a Java program demonstrating aggregation, where a Department contains multiple Professor objects, but professors can exist independently. If no professors are assigned, the program should display "No professors assigned.".
+To write a Java program to demonstrate the **Abstract Factory Design Pattern** by creating related objects without specifying their concrete classes.
+
+---
 
 ## ALGORITHM :
-1. Create a Professor class with a name attribute and a constructor to initialize it.
+1. Start the program.  
+2. Import the necessary package `java.util`.  
+3. Create interfaces `Button` and `Checkbox` with method `render()`.  
+4. Create concrete classes `DarkButton`, `LightButton`, `DarkCheckbox`, and `LightCheckbox`.  
+5. Implement the `render()` method in each class.  
+6. Create an interface `UIFactory` with methods `createButton()` and `createCheckbox()`.  
+7. Create concrete factory classes `DarkThemeFactory` and `LightThemeFactory`.  
+8. Implement factory methods to return corresponding objects.  
+9. In the main class, read the theme input from the user.  
+10. Based on input, create the appropriate factory object.  
+11. Use the factory to create UI components.  
+12. Call the `render()` methods to display output.  
+13. Stop the program.
 
-2. Create a Department class with a department name,an array of Professor objects,a counter to track assigned professors.
-
-3. Implement addProfessor() to store a professor in the array.
-
-4. Implement showProfessors() which prints the department name,checks whether any professors are assigned, prints "No professors assigned." if the count is zero,  otherwise prints the list of professors.
-
-5. Read the number of professors.
-
-6. Create professor objects only if input is provided.
-
-7. Read department name (with fallback default).
-
-8. Create a Department object and add professor objects into it.
-
-9. Call showProfessors() to display the results.
-
-
-
-
+---
 
 ## PROGRAM:
- ```
+
+```java
 /*
-Program to implement a Composition Concepts in Java
+Program to implement Abstract Factory Pattern using Java
 
 */
 ```
-
-## SOURCE CODE:
 ```
-import java.util.*;
+import java.util.Scanner;
 
-class Professor {
-    String name;
-    Professor(String name) {
-        this.name = name;
+interface Button { void render(); }
+interface Checkbox { void render(); }
+
+// Concrete Button classes
+class DarkButton implements Button {
+    public void render() {
+        System.out.println("Dark Button created");
     }
 }
 
-class Department {
-    String name;
-    Professor[] professors;
-    int count = 0;
-
-    Department(String name, int n) {
-        this.name = name;
-        professors = new Professor[n];
-    }
-
-    void addProfessor(Professor p) {
-        professors[count++] = p;
-    }
-
-    void showProfessors() {
-        System.out.println("Department: " + name);
-        if (count == 0) {
-            System.out.println("No professors assigned.");
-        } else {
-            for (int i = 0; i < count; i++) {
-                System.out.println("- " + professors[i].name);
-            }
-        }
+class LightButton implements Button {
+    public void render() {
+        System.out.println("Light Button created");
     }
 }
 
+// Concrete Checkbox classes
+class DarkCheckbox implements Checkbox {
+    public void render() {
+        System.out.println("Dark Checkbox created");
+    }
+}
+
+class LightCheckbox implements Checkbox {
+    public void render() {
+        System.out.println("Light Checkbox created");
+    }
+}
+
+// Abstract Factory
+interface UIFactory {
+    Button createButton();
+    Checkbox createCheckbox();
+}
+
+// Concrete Factories
+class DarkThemeFactory implements UIFactory {
+    public Button createButton() {
+        return new DarkButton();
+    }
+
+    public Checkbox createCheckbox() {
+        return new DarkCheckbox();
+    }
+}
+
+class LightThemeFactory implements UIFactory {
+    public Button createButton() {
+        return new LightButton();
+    }
+
+    public Checkbox createCheckbox() {
+        return new LightCheckbox();
+    }
+}
+
+// Main class
 public class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        sc.nextLine(); // consume newline
+        Scanner scanner = new Scanner(System.in);
 
-        Professor[] profs = new Professor[n];
-        for (int i = 0; i < n; i++) {
-            if (sc.hasNextLine()) {
-                profs[i] = new Professor(sc.nextLine());
-            }
+        String theme = scanner.nextLine().toLowerCase();
+
+        UIFactory factory;
+
+        if (theme.equals("dark"))
+            factory = new DarkThemeFactory();
+        else if (theme.equals("light"))
+            factory = new LightThemeFactory();
+        else {
+            System.out.println("Invalid theme");
+            return;
         }
 
-        String deptName = "Computer Science";
-        if (sc.hasNextLine()) {
-            deptName = sc.nextLine().replace("Department: ", "");
-        }
-
-        Department dept = new Department(deptName, n);
-        for (Professor p : profs) {
-            dept.addProfessor(p);
-        }
-
-        dept.showProfessors();
-        sc.close();
+        factory.createButton().render();
+        factory.createCheckbox().render();
     }
 }
 ```
 
+---
+
+## SOURCE CODE:
+
+Compile the program using
+
+```
+javac Main.java
+```
+
+Run the program using
+
+```
+java Main
+```
+
+---
 
 ## OUTPUT:
-<img width="828" height="292" alt="image" src="https://github.com/user-attachments/assets/4e69935f-7724-441c-b2cb-952384232733" />
 
 
+<img width="545" height="266" alt="image" src="https://github.com/user-attachments/assets/00ef4853-0c0d-4b06-af77-d3d09101d1aa" />
+
+---
 
 ## RESULT:
-Therefore the program successfully demonstrates aggregation by associating independent Professor objects with a Department.
 
-
-
+Thus, the Java program to implement the **Abstract Factory Design Pattern** was executed successfully and the output was verified.
